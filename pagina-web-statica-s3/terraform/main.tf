@@ -66,7 +66,24 @@ resource "aws_s3_bucket_policy" "politica_lectura_publica" {
   })
 }
 
-# paso 6 opcional output para ver la URL de tu página al terminar
+# paso 6 subir index.html y style.css desde la carpeta app/
+resource "aws_s3_object" "index" {
+  bucket       = aws_s3_bucket.staticweb.id
+  key          = "index.html"
+  source       = "${path.module}/app/index.html"
+  content_type = "text/html"
+  etag         = filemd5("${path.module}/app/index.html")
+}
+
+resource "aws_s3_object" "style" {
+  bucket       = aws_s3_bucket.staticweb.id
+  key          = "style.css"
+  source       = "${path.module}/app/style.css"
+  content_type = "text/css"
+  etag         = filemd5("${path.module}/app/style.css")
+}
+
+# paso 7 opcional output para ver la URL de tu página al terminar
 output "url_sitio_web" {
   value = aws_s3_bucket_website_configuration.config_web.website_endpoint
 }
